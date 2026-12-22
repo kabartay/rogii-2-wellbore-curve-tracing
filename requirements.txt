@@ -1,0 +1,6 @@
+# Runtime of the tracing code (also present in the Kaggle image).
+numpy
+scipy
+scikit-image
+pillow
+pandas

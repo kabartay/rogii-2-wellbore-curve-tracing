@@ -1,0 +1,20 @@
+# Competition data (non-commercial use only, no redistribution): data/raw is the Kaggle download. Never commit.
+/data
+# Competition pages, the host baseline notebook and any public notebooks, kept for local reference only
+/refs
+# Experiment outputs (regenerable; numbers go into docs/DESIGN.md)
+/runs
+/logs
+# Built kernels, native metric library, submission zips
+/build
+/submissions
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+.DS_Store
+.claude/
+*.egg-info/
+.env
