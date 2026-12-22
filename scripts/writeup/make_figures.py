@@ -4,7 +4,8 @@ Run with matplotlib, which the project environment does not carry:
 
     uv run --with matplotlib python scripts/writeup/make_figures.py
 
-Writes ``docs/figures/card.png`` (560 x 280 card), ``progress.png`` and ``scan_types.png``.
+Writes ``docs/figures/card.png`` (560 x 280 card), ``thumb.png`` (square thumbnail), ``progress.png`` and
+``scan_types.png``.
 """
 
 from __future__ import annotations
@@ -83,6 +84,22 @@ def card() -> None:
     plt.close(fig)
 
 
+def thumb() -> None:
+    """800 x 800 px square thumbnail: the final private score large, the private score per step under it."""
+    fig = plt.figure(figsize=(4, 4), dpi=200)
+    fig.text(0.08, 0.86, "0.8642", fontsize=44, fontweight="bold", color=INK, va="center")
+    fig.text(0.08, 0.72, "private Curve-PQ, D10 to D54", fontsize=11, color=INK_2, va="center")
+    ax = fig.add_axes((0.1, 0.1, 0.84, 0.52))
+    private = [s[3] for s in STEPS]
+    ax.plot(range(len(STEPS)), private, color=BLUE, linewidth=2.6, marker="o", markersize=6, markeredgecolor="white")
+    ax.set_xticks([0, len(STEPS) - 1], [STEPS[0][0], STEPS[-1][0]], fontsize=9)
+    ax.set_yticks([0.6, 0.7, 0.8], ["0.6", "0.7", "0.8"])
+    ax.set_ylim(0.58, 0.88)
+    _style(ax)
+    fig.savefig(OUT / "thumb.png", facecolor="white")
+    plt.close(fig)
+
+
 def progress() -> None:
     """Batch 12, public and private Curve-PQ for every submitted step."""
     fig, ax = plt.subplots(figsize=(9, 4.4), dpi=150)
@@ -133,9 +150,10 @@ def scan_types() -> None:
 
 
 def main() -> None:
-    """Writes the three figures."""
+    """Writes the four figures."""
     OUT.mkdir(parents=True, exist_ok=True)
     card()
+    thumb()
     progress()
     scan_types()
 
