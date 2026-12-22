@@ -33,7 +33,7 @@ strict = true
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
-module = ["scipy.*", "skimage.*", "PIL.*", "sklearn.*", "timm.*"]
+module = ["scipy.*", "skimage.*", "PIL.*", "sklearn.*", "timm.*", "matplotlib.*"]
 ignore_missing_imports = true
 
 # scikit-image ships no type hints; torch's GradScaler.scale(...).backward is untyped.
