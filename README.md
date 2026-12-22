@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/private%20Curve--PQ-0.8642-2ea44f" alt="Private Curve-PQ 0.8642">
   <img src="https://img.shields.io/badge/public%20Curve--PQ-0.8547-2ea44f" alt="Public Curve-PQ 0.8547">
   <img src="https://img.shields.io/badge/batch%2012%20Curve--PQ-0.8606-2ea44f" alt="Batch 12 Curve-PQ 0.8606">
+  <a href="https://doi.org/10.34740/kaggle/w/135126"><img src="https://img.shields.io/badge/DOI-10.34740%2Fkaggle%2Fw%2F135126-blue" alt="Writeup DOI 10.34740/kaggle/w/135126"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-blue" alt="Licence: Apache 2.0"></a>
   <br>
   <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -41,6 +42,10 @@ The picture above is a drawing made for this repository. It is not a competition
 > tied with D53 on batch 12; it became the second pick because it beat D52 on batch 12 and in public, and it scored
 > highest in private. D52, the pick it replaced, scored 0.8484 private.
 
+The solution writeup on Kaggle, [One slot per curve: RowNet and per-window selection](https://www.kaggle.com/w/135126)
+(DOI [10.34740/kaggle/w/135126](https://doi.org/10.34740/kaggle/w/135126)), tells the story in about 1,700 words;
+its text is [docs/WRITEUP.md](docs/WRITEUP.md). See [Citation](#citation) to cite it.
+
 ## Contents
 
 - [Results](#results)
@@ -58,6 +63,7 @@ The picture above is a drawing made for this repository. It is not a competition
 - [Repository layout](#repository-layout)
 - [Documentation](#documentation)
 - [Licences and data](#licences-and-data)
+- [Citation](#citation)
 
 ## Results
 
@@ -399,6 +405,7 @@ docs/             competition, data, architecture, design log, submission, ideas
 - [docs/IDEAS.md](docs/IDEAS.md): ranked ideas with estimated gains and status
 - [docs/INVESTIGATION.md](docs/INVESTIGATION.md): every idea, how it was judged, and why it was adopted or rejected
 - [docs/FINDINGS.md](docs/FINDINGS.md): measured results worth a write-up
+- [docs/WRITEUP.md](docs/WRITEUP.md): the Kaggle solution writeup ([published](https://www.kaggle.com/w/135126)); its figures come from `scripts/writeup/make_figures.py`
 - [docs/LITERATURE.md](docs/LITERATURE.md): related work
 - [docs/PUBLIC_NOTEBOOKS.md](docs/PUBLIC_NOTEBOOKS.md): published code (only the hosts' baseline)
 - `docs/HANDOFF_<date>.md`: state, running jobs and next steps for the next session; the latest is
@@ -413,3 +420,17 @@ redistributed; none of it is in this repository. The `baseline` tracer is a port
 host's baseline notebook (`asimandia/rogii-baseline-unet-2gpu-local`); the metric is the hosts' `metric.py`,
 loaded from the downloaded competition files. timm, which provides the ResNet-34d encoder of D52 to D54, is Apache 2.0; the encoder starts from timm's ImageNet
 weights.
+
+## Citation
+
+```bibtex
+@article{mukharbek_organokov_2026,
+  title={One slot per curve: RowNet and per-window selection},
+  url={https://www.kaggle.com/w/135126},
+  DOI={10.34740/KAGGLE/W/135126},
+  journal={Kaggle},
+  publisher={Kaggle},
+  author={Mukharbek Organokov},
+  year={2026}
+}
+```
