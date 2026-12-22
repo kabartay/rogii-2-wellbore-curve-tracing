@@ -4,7 +4,7 @@ Run with matplotlib, which the project environment does not carry:
 
     uv run --with matplotlib python scripts/writeup/make_figures.py
 
-Writes ``docs/figures/card.png`` (560 x 280 card), ``thumb.png`` (square thumbnail), ``progress.png`` and
+Writes ``docs/figures/card.png`` (2:1 card whose middle square is the thumbnail), ``progress.png`` and
 ``scan_types.png``.
 """
 
@@ -60,43 +60,34 @@ def _style(ax: plt.Axes) -> None:
 
 
 def card() -> None:
-    """560 x 280 px card: private score per step, the final value named."""
-    fig, ax = plt.subplots(figsize=(5.6, 2.8), dpi=200)
-    x = range(len(STEPS))
-    private = [s[3] for s in STEPS]
-    ax.plot(x, private, color=BLUE, linewidth=2.4, marker="o", markersize=5, markeredgecolor="white")
-    ax.annotate(
-        f"private {private[-1]:.4f}",
-        (len(STEPS) - 1, private[-1]),
-        xytext=(0, 9),
-        textcoords="offset points",
-        ha="right",
-        fontsize=11,
-        color=INK,
-        fontweight="bold",
-    )
-    ax.set_xticks(list(x), [s[0] for s in STEPS], fontsize=7)
-    ax.set_ylim(0.58, 0.93)
-    ax.set_title("Scanned well logs to traced curves: Curve-PQ by step", fontsize=10.5, color=INK, loc="left")
-    _style(ax)
-    fig.tight_layout()
-    fig.savefig(OUT / "card.png", facecolor="white")
-    plt.close(fig)
+    """1120 x 560 px card (2:1); Kaggle crops the square thumbnail from its middle.
 
-
-def thumb() -> None:
-    """800 x 800 px square thumbnail: the final private score large, the private score per step under it."""
-    fig = plt.figure(figsize=(4, 4), dpi=200)
-    fig.text(0.08, 0.86, "0.8642", fontsize=44, fontweight="bold", color=INK, va="center")
-    fig.text(0.08, 0.72, "private Curve-PQ, D10 to D54", fontsize=11, color=INK_2, va="center")
-    ax = fig.add_axes((0.1, 0.1, 0.84, 0.52))
+    The score and the line fill the middle square; the side panels carry only text that the cover can spare.
+    """
+    fig = plt.figure(figsize=(5.6, 2.8), dpi=200)
+    fig.text(0.5, 0.86, "0.8642", fontsize=30, fontweight="bold", color=INK, ha="center", va="center")
+    fig.text(0.5, 0.72, "private Curve-PQ", fontsize=9, color=INK_2, ha="center", va="center")
+    ax = fig.add_axes((0.315, 0.12, 0.395, 0.52))
     private = [s[3] for s in STEPS]
-    ax.plot(range(len(STEPS)), private, color=BLUE, linewidth=2.6, marker="o", markersize=6, markeredgecolor="white")
-    ax.set_xticks([0, len(STEPS) - 1], [STEPS[0][0], STEPS[-1][0]], fontsize=9)
+    ax.plot(range(len(STEPS)), private, color=BLUE, linewidth=2.2, marker="o", markersize=4.5, markeredgecolor="white")
+    ax.set_xticks([0, len(STEPS) - 1], [STEPS[0][0], STEPS[-1][0]], fontsize=7)
     ax.set_yticks([0.6, 0.7, 0.8], ["0.6", "0.7", "0.8"])
     ax.set_ylim(0.58, 0.88)
     _style(ax)
-    fig.savefig(OUT / "thumb.png", facecolor="white")
+    ax.tick_params(labelsize=7)
+    for i, line in enumerate(("Scanned", "well logs", "to traced", "curves")):
+        fig.text(0.04, 0.62 - i * 0.08, line, fontsize=12, color=INK, va="center")
+    fig.text(
+        0.96,
+        0.5,
+        "12 submitted\nsteps\n\nD10  0.610\nD54  0.864",
+        fontsize=9.5,
+        color=INK_2,
+        ha="right",
+        va="center",
+        linespacing=1.4,
+    )
+    fig.savefig(OUT / "card.png", facecolor="white")
     plt.close(fig)
 
 
@@ -150,10 +141,9 @@ def scan_types() -> None:
 
 
 def main() -> None:
-    """Writes the four figures."""
+    """Writes the three figures."""
     OUT.mkdir(parents=True, exist_ok=True)
     card()
-    thumb()
     progress()
     scan_types()
 
